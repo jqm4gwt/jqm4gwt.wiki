@@ -2,7 +2,7 @@ Follow the [Getting Started Guide](https://github.com/sksamuel/jqm4gwt/wiki/Gett
 
 Define a *.ui.xml template and import the component(s) you'll be using. Using the JQMButton as an example add an entry on the UiBinder tag like this:
 `
-             xmlns:jqm='urn:import:com.sksamuel.jqm4gwt.button'>
+             xmlns:jqm='urn:import:com.sksamuel.jqm4gwt.button'
 `
 
 Later add the component to the page:
