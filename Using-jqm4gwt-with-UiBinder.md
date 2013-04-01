@@ -9,7 +9,7 @@ Later add the component to the page:
 `
     <jqm:JQMButton text="Login" ui:field="loginButton"/>
 `
-So the full LoginView.ui.xml for our example looks like this:
+So the full LoginPage.ui.xml for our example looks like this:
 
     <!DOCTYPE ui:UiBinder SYSTEM "http://dl.google.com/gwt/DTD/xhtml.ent">
     <ui:UiBinder xmlns:ui='urn:ui:com.google.gwt.uibinder'
@@ -25,15 +25,16 @@ So the full LoginView.ui.xml for our example looks like this:
         </g:HTMLPanel>
     </ui:UiBinder>
 
-Now create the class that will accompany the template. 
+Now create the class that will accompany the template - this class must extend JQMPage: 
 
      package example.client.view;
      import com.google.gwt.uibinder.client.UiFactory;
      import com.google.gwt.uibinder.client.UiField;
      import com.sksamuel.jqm4gwt.button.JQMButton;
+     import com.sksamuel.jqm4gwt.JQMPage;
       :
 
-     public class LoginView {
+     public class LoginPage extends JQMPage {
 
          @UiField
          public JQMButton loginButton;
