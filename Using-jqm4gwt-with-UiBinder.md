@@ -10,7 +10,7 @@ Later add the component to the page:
     <jqm:JQMButton text="Login" ui:field="loginButton"/>
 `
 So the full LoginView.ui.xml for our example looks like this:
-`
+
     <!DOCTYPE ui:UiBinder SYSTEM "http://dl.google.com/gwt/DTD/xhtml.ent">
     <ui:UiBinder xmlns:ui='urn:ui:com.google.gwt.uibinder'
              ui:generateFormat='com.google.gwt.i18n.rebind.format.PropertiesFormat'
@@ -24,10 +24,9 @@ So the full LoginView.ui.xml for our example looks like this:
             <jqm:JQMButton text="Login" ui:field="loginButton"/>
         </g:HTMLPanel>
     </ui:UiBinder>
-`
+
 Now create the class that will accompany the template. 
 
-`
      package example.client.view;
      import com.google.gwt.uibinder.client.UiFactory;
      import com.google.gwt.uibinder.client.UiField;
@@ -49,6 +48,5 @@ Now create the class that will accompany the template.
          }
          :
      }
-`
 
 You now have jqm4gwt UiBinder components.
