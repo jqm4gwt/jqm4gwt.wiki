@@ -95,7 +95,7 @@ It is always easier to understand with a code example. Here is a Hello World pag
 
 	    add(new JQMHeader("Hello world header"));
 
-	    add(new JQMParagraph("Hello world."));
+	    add(new Paragraph("Hello world."));
 
 	    add(new JQMFooter("Hello world footer"));
 	  }
