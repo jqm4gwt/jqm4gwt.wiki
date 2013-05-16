@@ -29,20 +29,21 @@ That should be familiar as you will have other inherit statements in there as we
 **_For jqm4gwt versions prior to 1.2.2_**
 You must update the page where you host the GWT generated Javascript file to include the JQuery and JQuery mobile libraries. This means adding statements like the following to the head element of your HTML page.
 
-	<link rel="stylesheet"
-		href="http://code.jquery.com/mobile/1.0b1/jquery.mobile-1.0b1.min.css" />
+	<link rel="stylesheet" href="http://code.jquery.com/mobile/1.0b1/jquery.mobile-1.0b1.min.css" />
+	<script src="http://code.jquery.com/jquery-1.6.1.min.js"></script>
+	<script src="http://code.jquery.com/mobile/1.0b1/jquery.mobile-1.0b1.min.js"></script>
+
+As you can see, this is just linking to the libraries on the JQuery server. After version 1.2.1, this code will be injected for you by GWT.
+
+**_For all versions jqm4gwt_**
+Then add the following:
 
 	<script type="text/javascript" language="javascript">
 		window.location.hash = ' ';
 	</script>
 
-	<script src="http://code.jquery.com/jquery-1.6.1.min.js"></script>
-	<script
-		src="http://code.jquery.com/mobile/1.0b1/jquery.mobile-1.0b1.min.js"></script>
+The interesting part is the little script that removes the location hash. This is required to work around the fact the pages in jqm4gwt are dynamically generated, and if a user refreshes the page, the JQuery Mobile framework will attempt to load a page with the hash value. So we must remove any hash that is there before the pages are loaded. In the future we will look into a better solution.
 
-As you can see, this is just linking to the libraries on the JQuery server. The interesting part is the little script that removes the location hash. This is required to work around the fact the pages in jqm4gwt are dynamically generated, and if a user refreshes the page, the JQuery Mobile framework will attempt to load a page with the hash value. So we must remove any hash that is there before the pages are loaded. In the future we will look into a better solution.
-
-**_For all versions jqm4gwt_**
 
 Finally, in your body element you must add a div
 
