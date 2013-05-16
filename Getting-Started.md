@@ -25,7 +25,9 @@ Next, you update the gwt.xml file to inherit from jqm4gwt. You do this by adding
 
 That should be familiar as you will have other inherit statements in there as well.
 
-Next, you must update the page where you host the GWT generated Javascript file to include the JQuery and JQuery mobile libraries. This means adding statements like the following to the head element of your HTML page (see the [JQueryMobile](http://jquerymobile.com/blog/2013/02/20/jquery-mobile-1-3-0-released/#download) page corresponding to the current jqm4gwt version for exact file versions to use here).
+
+**_For jqm4gwt versions prior to 1.2.2_**
+You must update the page where you host the GWT generated Javascript file to include the JQuery and JQuery mobile libraries. This means adding statements like the following to the head element of your HTML page.
 
 	<link rel="stylesheet"
 		href="http://code.jquery.com/mobile/1.0b1/jquery.mobile-1.0b1.min.css" />
@@ -39,6 +41,8 @@ Next, you must update the page where you host the GWT generated Javascript file 
 		src="http://code.jquery.com/mobile/1.0b1/jquery.mobile-1.0b1.min.js"></script>
 
 As you can see, this is just linking to the libraries on the JQuery server. The interesting part is the little script that removes the location hash. This is required to work around the fact the pages in jqm4gwt are dynamically generated, and if a user refreshes the page, the JQuery Mobile framework will attempt to load a page with the hash value. So we must remove any hash that is there before the pages are loaded. In the future we will look into a better solution.
+
+**_For all versions jqm4gwt_**
 
 Finally, in your body element you must add a div
 
