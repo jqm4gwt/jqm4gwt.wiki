@@ -1,6 +1,6 @@
 **_Is there a way to host regular GWT widgets in jqm4gwt?_**
 
-jqm4gwt components extend GWT components and so one can expect good interoperability.
+jqm4gwt components are GWT components and so they can be used anywhere a GWT component can be.
 
 **_Choosing jqm4gwt vs. mgwt_**
 
