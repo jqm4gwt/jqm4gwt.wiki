@@ -12,6 +12,8 @@ This years goals for all of GWT are great - better two-way interoperability betw
 
 In contrast the JQueryMobile team of the JQuery foundation is solely focused on mobile user experience.
 
-Then compare the showcases of both [mgwt] (http://mobilegwt.appspot.com/showcase/) and [JQueryMobile] (http://jquerymobile.com/demos/1.2.1/) and play with [JQueryMobile's ThemeRoller] (http://jquerymobile.com/themeroller/index.php). Many find the JQueryMobile user experience to be richer.
+Then compare the showcases of both [mgwt] (http://mobilegwt.appspot.com/showcase/) and [JQueryMobile] (http://demos.jquerymobile.com/1.4.2/) and play with [JQueryMobile's ThemeRoller] (http://themeroller.jquerymobile.com/). Many find the JQueryMobile user experience to be richer.
 
-Using jqm4gwt will leverage the efforts of both GWT and JQueryMobile. By definition, there will be duplication of functionality between the JQuery libraries and GWT's, making jqm4gwt apps larger, but the user experience will be richer for it.
+Using jqm4gwt will leverage the efforts of both GWT and JQueryMobile. By definition, there will be duplication of functionality between the JQuery libraries and GWT's, making jqm4gwt apps slightly larger, but the user experience will be richer for it.
+
+For example the final size of jqm4gwt examples application itself is 240KB (all jqm4gwt widgets used), and also jQuery and jQuery Mobile scripts and CSS should be added on top of it, which adds around 480KB.
