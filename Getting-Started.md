@@ -159,6 +159,10 @@ JQMContext.changePage(page);
 ```
 And that's it, the page will be transitioned to show the hello world example. 
 
+**_Breaking change between 1.3.x and 1.4.x versions._** 
+
+Since jqm4gwt version 1.4, you have to modify your application's entry point if jqm4gwt-standalone or jqm4gwt-remote is used for jQuery injection. That's caused by superdev mode support, and scripts cannot be injected through *.gwt.xml files anymore. So you have to explicitly wait till needed scripts are injected.
+
 Entry point of application should look like this:
 ```java
 public class Jqm4gwtExamplesEntryPoint implements EntryPoint {
