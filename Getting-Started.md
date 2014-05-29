@@ -1,7 +1,7 @@
 Requirements
 =============
 
-This page gives a quick start guide on how to use this project to bring together JQuery Mobile and GWT.
+This page gives a quick start guide on how to use this project to bring together jQuery Mobile and GWT.
 
 We will assume you are familiar with Java and GWT. You do not need to know Javascript because that is the aim of the GWT project (to abstract away Javascript).
 
@@ -16,7 +16,7 @@ A jqm4gwt project is exactly like any other GWT project but with a single added 
 
 Download the latest *.jar from the downloads area and then make them available on the classpath of your GWT project. In Eclipse you would add the jar to your libraries in the build path section. 
 
-If you are using maven with GWT you can add the jar as a dependency. jqm4gwt is available on Maven Central.
+If you are using maven with GWT you can add the jar as a dependency, jqm4gwt is available on Maven Central.
 
 You have to choose how jquery and jqueryMobile scripts are injected. There are 3 options:
 1. Manually in your html file, then no jqm4gwt-standalone nor jqm4gwt-remote are needed.
