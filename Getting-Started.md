@@ -127,7 +127,7 @@ Your final page should resemble something like the following, where NAME_OF_GWT_
 Hello World
 =============
 
-Now that the project is setup, we can begin to build a jquery mobile page.
+Now that the project is setup, we can begin to build a jQuery Mobile page.
 
 This is just like building a normal page but instead of using the normal GWT widgets, we will use the wrapped jQuery Mobile widgets.
 
@@ -158,6 +158,35 @@ HelloWorldPage page = new HelloWorldPage();
 JQMContext.changePage(page);
 ```
 And that's it, the page will be transitioned to show the hello world example. 
+
+Entry point of application should look like this:
+```java
+public class Jqm4gwtExamplesEntryPoint implements EntryPoint {
+    /** This is the entry point method. */
+    @Override
+    public void onModuleLoad() {
+        ScriptUtils.waitJqmLoaded(new Callback<Void, Void>() {
+
+            @Override
+            public void onSuccess(Void result) {
+                runExamples();
+            }
+
+            @Override
+            public void onFailure(Void reason) {
+            }
+        });
+    }
+
+    private static void runExamples() {
+        JQMPage page = new JQMPage("examples");
+        page.add(new JQMHeader("Examples"));
+        page.add(new JQMFooter("jqm4gwt open source project"));
+        JQMContext.changePage(page);
+    }
+}
+```
+
 
 Of course you don't always need to change page by calling changePage(page). In fact, you would not typically do that except to display the first page inside the onModuleLoad() in your entrypoint class.
 
