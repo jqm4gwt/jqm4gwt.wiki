@@ -20,8 +20,8 @@ If you are using maven with GWT you can add the jar as a dependency, jqm4gwt is 
 
 You have to choose how jquery and jqueryMobile scripts are injected. There are 3 options:
 1. Manually in your html file, then no jqm4gwt-standalone nor jqm4gwt-remote are needed.
-2. Copy from standalone, then jqm4gwt-standalone must be the first in java build path order, before jqm4gwt-library (and no jqm4gwt-remote is needed).
-3. Reference to remote hosts, then jqm4gwt-remote must be the first in order, before jqm4gwt-library (and no jqm4gwt-standalone is needed).
+1. Copy from standalone, then jqm4gwt-standalone must be the first in java build path order, before jqm4gwt-library (and no jqm4gwt-remote is needed).
+1. Reference to remote hosts, then jqm4gwt-remote must be the first in order, before jqm4gwt-library (and no jqm4gwt-standalone is needed).
 
 If Maven is used, then you just specify only ONE dependency: standalone OR remote OR library
 ```xml
@@ -62,7 +62,7 @@ You must update the page where you host the GWT generated Javascript file.
 <script src="examples/js/jquery.mobile-1.4.2.min.js"></script>
 ```
 As you can see, this is just linking to the libraries relative to examples application. 
-You can use jqm4gwt-standalone OR jqm4gwt-remote to include jQuery scripts automatically.
+You can use jqm4gwt-standalone OR jqm4gwt-remote to include jQuery scripts **automatically**.
 
 **_For all versions of jqm4gwt_**: Add the following:
 ```html
@@ -137,7 +137,7 @@ Normally, outside of GWT, you would make these pages manually, perhaps one in ea
 In jqm4gwt we use instead the JQMPage object. To this page object we then add the widgets we require, such as buttons, checkboxes, list views, etc. Just like building a normal GWT app, Swing app, whatever. you can think of the JQMPage object as like a GWT FlowPanel.
 
 It is always easier to understand with a code example. Here is a Hello World page. You can see the rendered page on the examples page at http://jqm4gwt.appspot.com
-
+```java
 	public class HelloWorldPage extends JQMPage {
 	  public HelloWorldPage() {
 
@@ -148,21 +148,21 @@ It is always easier to understand with a code example. Here is a Hello World pag
 	    add(new JQMFooter("Hello world footer"));
 	  }
 	}
-
+```
 How do we get to show a page? Well, when you instantiate a new JQMPage object, the page is automatically added to the DOM. Then when you want to show it in place of the current page, we can invoke a method called changePage on the JQMContext helper object.
-
-`HelloWorldPage page = new HelloWorldPage();
-JQMContext.changePage(page);`
-
+```java
+HelloWorldPage page = new HelloWorldPage();
+JQMContext.changePage(page);
+```
 And that's it, the page will be transitioned to show the hello world example. 
 
 Of course you don't always need to change page by calling changePage(page). In fact, you would not typically do that except to display the first page inside the onModuleLoad() in your entrypoint class.
 
 Normally, you would transition pages by setting the page as the action on a button or a link. Something like the following.
-
-`SomeOtherPage page = new SomeOtherPage ();
-JQMButton button = new JQMButton("click me to change page", page);`
-
+```java
+SomeOtherPage page = new SomeOtherPage ();
+JQMButton button = new JQMButton("click me to change page", page);
+```
 And then jqm4gwt will take care of making all the appropriate links.
 
 Further reading
