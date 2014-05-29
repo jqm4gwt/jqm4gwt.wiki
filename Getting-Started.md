@@ -12,16 +12,17 @@ More advanced examples are show in the tutorials area.
 Project Setup
 =============
 
-A jqm4gwt project is exactly like any other GWT project but with a single added dependency.
+A jqm4gwt project is exactly like any other GWT project, but with a single added dependency.
 
 Download the latest *.jar from the downloads area and then make them available on the classpath of your GWT project. In Eclipse you would add the jar to your libraries in the build path section. 
 
 If you are using maven with GWT you can add the jar as a dependency, jqm4gwt is available on Maven Central.
 
 You have to choose how jquery and jqueryMobile scripts are injected. There are 3 possible options:
-# Manually in your html file, then no jqm4gwt-standalone nor jqm4gwt-remote are needed.
-# Copy from standalone, then jqm4gwt-standalone must be the first in java build path order, before jqm4gwt-library (and no jqm4gwt-remote is needed).
-# Reference to remote hosts, then jqm4gwt-remote must be the first in order, before jqm4gwt-library (and no jqm4gwt-standalone is needed).
+
+1. Manually in your html file, then no jqm4gwt-standalone nor jqm4gwt-remote are needed.
+2. Copy from standalone, then jqm4gwt-standalone must be the first in java build path order, before jqm4gwt-library (and no jqm4gwt-remote is needed).
+3. Reference to remote hosts, then jqm4gwt-remote must be the first in build path order, before jqm4gwt-library (and no jqm4gwt-standalone is needed).
 
 If Maven is used, then you just specify only ONE dependency: standalone OR remote OR library
 ```xml
@@ -33,7 +34,7 @@ If Maven is used, then you just specify only ONE dependency: standalone OR remot
   <scope>provided</scope>
 </dependency>
 ```
-Also you can add needed plugins:
+Also you can add optional plugins:
 * datebox - date picker with pretty look and feel.
 * grid960 - CSS grid system, kind of obsolete, because JQMTable has now percentage columns functionality.
 * iscroll - "native" scrolling, probably better results can be achieved with plain CSS by using:
@@ -46,25 +47,28 @@ Next, you update the gwt.xml file to inherit from jqm4gwt. You do this by adding
 ```xml
 <inherits name='com.google.gwt.user.User' />
 
-<!-- If you use plugins, add corresponding line for each of them -->
-<inherits name='com.sksamuel.Jqm4gwt-grid960' />
+<!-- Only if you use plugins, add corresponding line for each of used -->
 <inherits name='com.sksamuel.Jqm4gwt-datebox' />
+<inherits name='com.sksamuel.Jqm4gwt-grid960' />
 <inherits name='com.sksamuel.Jqm4gwt-iscroll' />
 ```
 That should be familiar as you will have other inherit statements in there as well.
 
 You must update the page where you host the GWT generated Javascript file.
 
-**_Only if you decided to include jQuery manually_**: Include the jQuery and jQuery Mobile libraries by adding statements like the following to the head element of your HTML page:
+**_Only if you decided to include jQuery manually_**:
+ 
+Include the jQuery and jQuery Mobile libraries by adding statements like the following to the head element of your HTML page:
 ```html
 <link rel="stylesheet" href="examples/css/jquery.mobile-1.4.2.min.css" />
 <script src="examples/js/jquery-2.1.1.min.js"></script>
 <script src="examples/js/jquery.mobile-1.4.2.min.js"></script>
 ```
-As you can see, this is just linking to the libraries relative to examples application. 
+As you can see, this is just linking to the libraries relative to examples application.
+ 
 You can use jqm4gwt-standalone OR jqm4gwt-remote to include jQuery scripts **automatically**.
 
-**_For all versions of jqm4gwt_**: Add the following:
+**_For all versions of jqm4gwt_** add the following:
 ```html
 <script type="text/javascript">
   if (window.location.hash.length > 0) {
@@ -74,7 +78,6 @@ You can use jqm4gwt-standalone OR jqm4gwt-remote to include jQuery scripts **aut
 </script>
 ```	
 This little script removes the location hash. This is required to work around the fact the pages in jqm4gwt are dynamically generated, and if a user refreshes the page, the jQuery Mobile framework will attempt to load a page with the hash value. So we must remove any hash that is there before the pages are loaded. In the future we will look into a better solution.
-
 
 Finally, in your body element you must add a div
 
