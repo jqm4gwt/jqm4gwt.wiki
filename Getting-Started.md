@@ -14,79 +14,123 @@ Project Setup
 
 A jqm4gwt project is exactly like any other GWT project but with a single added dependency.
 
-Download the latest version from the downloads area and then make that available on the classpath of your GWT project. In Eclipse you would add the jar to your libraries in the build path section. 
+Download the latest *.jar from the downloads area and then make them available on the classpath of your GWT project. In Eclipse you would add the jar to your libraries in the build path section. 
 
-If you are using maven with GWT you can add the jar as a dependency. Note: At the time of writing this project is not available on central, so download to your local repo and install the jar there.
-(see http://maven.apache.org/plugins/maven-install-plugin/examples/specific-local-repo.html)
+If you are using maven with GWT you can add the jar as a dependency. jqm4gwt is available on Maven Central.
+
+You have to choose how jquery and jqueryMobile scripts are injected. There are 3 options:
+1. Manually in your html file, then no jqm4gwt-standalone nor jqm4gwt-remote are needed.
+2. Copy from standalone, then jqm4gwt-standalone must be the first in java build path order, before jqm4gwt-library (and no jqm4gwt-remote is needed).
+3. Reference to remote hosts, then jqm4gwt-remote must be the first in order, before jqm4gwt-library (and no jqm4gwt-standalone is needed).
+
+If Maven is used, then you just specify only ONE dependency: standalone OR remote OR library
+```xml
+<dependency>
+  <artifactId>jqm4gwt-standalone</artifactId>
+  <!-- artifactId>jqm4gwt-remote</artifactId-->
+  <!-- artifactId>jqm4gwt-library</artifactId-->
+  <version>${jqm4gwt.version}</version>
+  <scope>provided</scope>
+</dependency>
+```
+Also you can add needed plugins:
+* datebox - date picker with pretty look and feel.
+* grid960 - CSS grid system, kind of obsolete, because JQMTable has now percentage columns functionality.
+* iscroll - "native" scrolling, probably better results can be achieved with plain CSS by using:
+```css
+-webkit-overflow-scrolling: touch;
+```
+see also predefined jqm4gwt-scrollable-main-stage CSS style.
 
 Next, you update the gwt.xml file to inherit from jqm4gwt. You do this by adding the following line:
+```xml
+<inherits name='com.google.gwt.user.User' />
 
-`<inherits name='com.sksamuel.Jqm4gwt' />`
-
+<!-- If you use plugins, add corresponding line for each of them -->
+<inherits name='com.sksamuel.Jqm4gwt-grid960' />
+<inherits name='com.sksamuel.Jqm4gwt-datebox' />
+<inherits name='com.sksamuel.Jqm4gwt-iscroll' />
+```
 That should be familiar as you will have other inherit statements in there as well.
 
 You must update the page where you host the GWT generated Javascript file.
 
-**_For jqm4gwt versions prior to 1.2.2_**: Include the JQuery and JQuery mobile libraries by adding statements like the following to the head element of your HTML page:
-
-	<link rel="stylesheet" href="http://code.jquery.com/mobile/1.0b1/jquery.mobile-1.0b1.min.css" />
-	<script src="http://code.jquery.com/jquery-1.6.1.min.js"></script>
-	<script src="http://code.jquery.com/mobile/1.0b1/jquery.mobile-1.0b1.min.js"></script>
-
-As you can see, this is just linking to the libraries on the JQuery server. After version 1.2.1, this code will be injected for you by GWT.
+**_Only if you decided to include jQuery manually_**: Include the jQuery and jQuery Mobile libraries by adding statements like the following to the head element of your HTML page:
+```html
+<link rel="stylesheet" href="examples/css/jquery.mobile-1.4.2.min.css" />
+<script src="examples/js/jquery-2.1.1.min.js"></script>
+<script src="examples/js/jquery.mobile-1.4.2.min.js"></script>
+```
+As you can see, this is just linking to the libraries relative to examples application. 
+You can use jqm4gwt-standalone OR jqm4gwt-remote to include jQuery scripts automatically.
 
 **_For all versions of jqm4gwt_**: Add the following:
-
-	<script type="text/javascript" language="javascript">
-		window.location.hash = ' ';
-	</script>
-
-This little script removes the location hash. This is required to work around the fact the pages in jqm4gwt are dynamically generated, and if a user refreshes the page, the JQuery Mobile framework will attempt to load a page with the hash value. So we must remove any hash that is there before the pages are loaded. In the future we will look into a better solution.
+```html
+<script type="text/javascript">
+  if (window.location.hash.length > 0) {
+    window.location.hash = ' ';
+    window.location = window.location;
+  }
+</script>
+```	
+This little script removes the location hash. This is required to work around the fact the pages in jqm4gwt are dynamically generated, and if a user refreshes the page, the jQuery Mobile framework will attempt to load a page with the hash value. So we must remove any hash that is there before the pages are loaded. In the future we will look into a better solution.
 
 
 Finally, in your body element you must add a div
 
 `<div data-role="page" id="start"></div>`
 
-This is because JQuery Mobile will give an error if there is not at least one page initially. 
+This is because jQuery Mobile will give an error if there is not at least one page initially.
 
-Your final page should resemble something like the following, where NAME_OF_GWT_MODULE is whatever your gwt.xml is called. 
+**_Also the following viewport declaration should be added to the head:_**
+```html
+<meta name="viewport" content="width=device-width, minimal-ui, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+```
 
-	<!doctype html>
-	<html>
-	<head>
-	<title>Example Project</title>
-	<meta charset="utf-8">
-	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
-	<meta name="viewport" content="width=device-width, minimum-scale=1, maximum-scale=1">
+Your final page should resemble something like the following, where NAME_OF_GWT_MODULE is whatever your gwt.xml is called.
+```html
+<!doctype html>
+<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- meta http-equiv="content-type" content="text/html; charset=UTF-8" -->
+    
+    <title>jqm4gwt Examples</title>
+    <meta charset="utf-8">
+        
+    <meta name="viewport" content="width=device-width, minimal-ui, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+    
+    <!-- iPad related settings: https://developer.apple.com/library/safari/documentation/AppleApplications/Reference/SafariHTMLRef/Articles/MetaTags.html -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- --------------------- -->
 
-	<link rel="stylesheet" href="http://code.jquery.com/mobile/1.0b1/jquery.mobile-1.0b1.min.css" />
-
-	<script type="text/javascript" language="javascript">
-		window.location.hash = ' ';
-	</script>
-
-	<script src="http://code.jquery.com/jquery-1.6.1.min.js"></script>
-	<script src="http://code.jquery.com/mobile/1.0b1/jquery.mobile-1.0b1.min.js"></script>
-
-	<script type="text/javascript" language="javascript" src="NAME_OF_GWT_MODULE/NAME_OF_GWT_MODULE.nocache.js"></script>
-
-	</head>
-	<body>
-	  <div data-role="page" id="start"></div>
-	</body>
-	</html>
+    <script type="text/javascript">
+        if (window.location.hash.length > 0) {
+          window.location.hash = ' ';
+          window.location = window.location;
+        }
+    </script>
+    
+    <script type="text/javascript" src="NAME_OF_GWT_MODULE/NAME_OF_GWT_MODULE.nocache.js"></script>
+  </head>
+  <body>
+    <div class="ui-loader-background"></div>
+    <div data-role="page" id="start"></div>
+  </body>
+</html>
+```
 
 Hello World
 =============
 
 Now that the project is setup, we can begin to build a jquery mobile page.
 
-This is just like building a normal page but instead of using the normal GWT widgets, we will use the wrapped JQuery Mobile widgets.
+This is just like building a normal page but instead of using the normal GWT widgets, we will use the wrapped jQuery Mobile widgets.
 
 Lets build a Hello World example.
 
-In the JQuery Mobile universe each page is contained in its own <div data-role="page"> element. JQuery Mobile then parses those divs and injects the contents into the visible DOM. 
+In the jQuery Mobile universe each page is contained in its own <div data-role="page"> element. jQuery Mobile then parses those divs and injects the contents into the visible DOM. 
 
 Normally, outside of GWT, you would make these pages manually, perhaps one in each file. And then you would link between them using the button elements. 
 
@@ -124,4 +168,4 @@ And then jqm4gwt will take care of making all the appropriate links.
 Further reading
 =============
 
-That's all for the quick start guide. It's really very simple to use, and all the widgets are what you would expect them to be called, except prefaced with JQM - eg, JQMList, JQMSlider, JQMTextArea.
+That's all for the quick start guide. It's really very simple to use, and all the widgets are what you would expect them to be called, except prefaced with JQM - e.g. JQMList, JQMSlider, JQMTextArea.
