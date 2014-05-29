@@ -18,10 +18,10 @@ Download the latest *.jar from the downloads area and then make them available o
 
 If you are using maven with GWT you can add the jar as a dependency, jqm4gwt is available on Maven Central.
 
-You have to choose how jquery and jqueryMobile scripts are injected. There are 3 options:
-1. Manually in your html file, then no jqm4gwt-standalone nor jqm4gwt-remote are needed.
-1. Copy from standalone, then jqm4gwt-standalone must be the first in java build path order, before jqm4gwt-library (and no jqm4gwt-remote is needed).
-1. Reference to remote hosts, then jqm4gwt-remote must be the first in order, before jqm4gwt-library (and no jqm4gwt-standalone is needed).
+You have to choose how jquery and jqueryMobile scripts are injected. There are 3 possible options:
+# Manually in your html file, then no jqm4gwt-standalone nor jqm4gwt-remote are needed.
+# Copy from standalone, then jqm4gwt-standalone must be the first in java build path order, before jqm4gwt-library (and no jqm4gwt-remote is needed).
+# Reference to remote hosts, then jqm4gwt-remote must be the first in order, before jqm4gwt-library (and no jqm4gwt-standalone is needed).
 
 If Maven is used, then you just specify only ONE dependency: standalone OR remote OR library
 ```xml
