@@ -60,9 +60,9 @@ You must update the page where you host the GWT generated Javascript file.
  
 Include the jQuery and jQuery Mobile libraries by adding statements like the following to the head element of your HTML page:
 ```html
-<link rel="stylesheet" href="examples/css/jquery.mobile-1.4.2.min.css" />
+<link rel="stylesheet" href="examples/css/jquery.mobile-1.4.3.min.css" />
 <script src="examples/js/jquery-2.1.1.min.js"></script>
-<script src="examples/js/jquery.mobile-1.4.2.min.js"></script>
+<script src="examples/js/jquery.mobile-1.4.3.min.js"></script>
 ```
 As you can see, this is just linking to the libraries relative to examples application.
  
