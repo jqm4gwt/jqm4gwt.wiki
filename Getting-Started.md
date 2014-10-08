@@ -169,7 +169,7 @@ public class Jqm4gwtExamplesEntryPoint implements EntryPoint {
     /** This is the entry point method. */
     @Override
     public void onModuleLoad() {
-        ScriptUtils.waitJqmLoaded(new Callback<Void, Void>() {
+        ScriptUtils.waitJqmLoaded(new Callback<Void, Throwable>() {
 
             @Override
             public void onSuccess(Void result) {
@@ -177,7 +177,8 @@ public class Jqm4gwtExamplesEntryPoint implements EntryPoint {
             }
 
             @Override
-            public void onFailure(Void reason) {
+            public void onFailure(Throwable reason) {
+                Window.alert(reason.getMessage());
             }
         });
     }
