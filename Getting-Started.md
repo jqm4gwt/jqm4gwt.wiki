@@ -47,6 +47,8 @@ Next, you update the gwt.xml file to inherit from jqm4gwt. You do this by adding
 ```xml
 <inherits name='com.google.gwt.user.User' />
 
+<inherits name='com.sksamuel.Jqm4gwt' />
+
 <!-- Only if you use plugins, add corresponding line for each of used -->
 <inherits name='com.sksamuel.Jqm4gwt-datebox' />
 <inherits name='com.sksamuel.Jqm4gwt-grid960' />
