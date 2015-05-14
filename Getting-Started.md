@@ -63,7 +63,7 @@ You must update the page where you host the GWT generated Javascript file.
 Include the jQuery and jQuery Mobile libraries by adding statements like the following to the head element of your HTML page:
 ```html
 <link rel="stylesheet" href="examples/css/jquery.mobile-1.4.5.min.css" />
-<script src="examples/js/jquery-2.1.3.min.js"></script>
+<script src="examples/js/jquery-2.1.4.min.js"></script>
 <script src="examples/js/jquery.mobile-1.4.5.min.js"></script>
 ```
 As you can see, this is just linking to the libraries relative to examples application.
@@ -71,6 +71,28 @@ As you can see, this is just linking to the libraries relative to examples appli
 You can use jqm4gwt-standalone OR jqm4gwt-remote to include jQuery scripts **automatically**.
 
 **_For all versions of jqm4gwt_** add the following:
+
+Disable jQuery Mobile navigation location hash, it's not supported by jqm4gwt. 
+<br> You can use <a href="https://github.com/errai/errai/tree/master/errai-navigation/src/main/java/org/jboss/errai/ui/nav/client/local">Errai Navigation</a> or <a href="https://github.com/jbarop/gwt-pushstate">GWT PushState</a> to support navigation in your application.
+
+In case of jQuery manual inclusion (jqm4gwt-library in your pom.xml), you can use the following code:
+
+```html
+<script src="js/jquery-2.1.4.min.js"></script>
+    
+<script type="text/javascript"> 
+  <!-- See http://www.gajotres.net/prevent-jquery-mobile-from-using-hash-navigation/ -->
+  $(document).on("mobileinit", function () {
+    $.mobile.hashListeningEnabled = false;
+    $.mobile.pushStateEnabled = false;
+    $.mobile.changePage.defaults.changeHash = false;
+  });
+</script>
+
+<script src="js/jquery.mobile-1.4.5.min.js"></script>
+```
+Otherwise you have to use obsolete and not very reliable method:
+
 ```html
 <script type="text/javascript">
   if (window.location.hash.length > 0) {
@@ -79,7 +101,7 @@ You can use jqm4gwt-standalone OR jqm4gwt-remote to include jQuery scripts **aut
   }
 </script>
 ```	
-This little script removes the location hash. This is required to work around the fact the pages in jqm4gwt are dynamically generated, and if a user refreshes the page, the jQuery Mobile framework will attempt to load a page with the hash value. So we must remove any hash that is there before the pages are loaded. In the future we will look into a better solution.
+These little scripts remove the location hash. This is required to work around the fact the pages in jqm4gwt are dynamically generated, and if a user refreshes the page, the jQuery Mobile framework will attempt to load a page with the hash value. So we must remove any hash that is there before the pages are loaded. In the future we will look into a better solution.
 
 Finally, in your body element you must add a div
 
