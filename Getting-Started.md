@@ -73,7 +73,7 @@ You can use jqm4gwt-standalone OR jqm4gwt-remote to include jQuery scripts **aut
 **_For all versions of jqm4gwt_** add the following:
 
 Disable jQuery Mobile navigation location hash, it's not supported by jqm4gwt. 
-<br> You can use <a href="https://github.com/errai/errai/tree/master/errai-navigation/src/main/java/org/jboss/errai/ui/nav/client/local">Errai Navigation</a> or <a href="https://github.com/jbarop/gwt-pushstate">GWT PushState</a> to support navigation in your application.
+<br> You can use <a href="https://github.com/errai/errai/tree/master/errai-navigation/src/main/java/org/jboss/errai/ui/nav/client/local">Errai Navigation (see HistoryWrapper)</a> or <a href="https://github.com/jbarop/gwt-pushstate">GWT PushState</a> to support navigation in your application.
 
 In case of jQuery manual inclusion (jqm4gwt-library in your pom.xml), you can use the following code:
 
