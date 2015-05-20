@@ -81,7 +81,7 @@ In case of jQuery manual inclusion (jqm4gwt-library in your pom.xml), you can us
 <script src="js/jquery-2.1.4.min.js"></script>
     
 <script type="text/javascript"> 
-  <!-- See http://www.gajotres.net/prevent-jquery-mobile-from-using-hash-navigation/ -->
+  // See http://www.gajotres.net/prevent-jquery-mobile-from-using-hash-navigation/
   $(document).on("mobileinit", function () {
     $.mobile.hashListeningEnabled = false;
     $.mobile.pushStateEnabled = false;
